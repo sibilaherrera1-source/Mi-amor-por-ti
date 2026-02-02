@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Heart</title>
+    <style>
+        /* 1. Configuración básica de la página */
+        body {
+            margin: 0;
+            padding: 0;
+            background: black;
+            overflow: hidden; /* Evita barras de desplazamiento */
+            height: 100vh;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        /* 2. ESTE ES EL CÓDIGO DE TU IMAGEN (CSS) */
+        /* He ajustado un poco el 'top' para que se vea bien en cualquier pantalla */
+        .love-text {
+            position: absolute;
+            top: 50%; /* En la imagen es 550px, aquí lo centro verticalmente */
+            left: 50%;
+            transform: translate(-50%, -50%); /* Centrado perfecto */
+            font-size: 80px; /* Ajustado un poco para pantallas web */
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            color: #0F0; /* Color verde brillante */
+            text-shadow: 0 0 10px #0F0; /* Efecto de brillo (glow) */
+            z-index: 10;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+    
+    <div class="love-text">I love you</div>
+
+    <script>
+        /* 3. EL JAVASCRIPT (Lo que faltaba en la foto) */
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Hacer que el canvas ocupe toda la pantalla
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize; // Número de columnas
+        const drops = [];
+
+        // Inicializar las gotas en la posición y=1
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function draw() {
+            // Fondo negro translúcido para dejar rastro (efecto desvanecimiento)
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#0F0"; // Texto verde
+            ctx.font = fontSize + "px arial";
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                // Enviar la gota arriba de nuevo aleatoriamente
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        // Animación a 33 milisegundos por cuadro
+        setInterval(draw, 33);
+
+        // Ajustar tamaño si cambias el tamaño de la ventana
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
